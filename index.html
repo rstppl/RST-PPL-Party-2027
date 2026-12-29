@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบสอบถามกิจกรรมกินเลี้ยงแผนก RST/PPL ประจำปี 2027</title>
+</head>
+<body>
+<div id="app">กำลังโหลด...</div>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbwyOdhR3n-XiFVzeQr6AViQwiZHdKrgQ-qVR9WAO0izxnxKE0dWqucBRMhVKOcyyaFi/exec';
+var opt = { credentials: 'omit', redirect: 'follow' };
+function call(o) {
+  return fetch(API + (o ? '' : '?api=init'), o ? Object.assign({ method: 'POST', body: JSON.stringify(o) }, opt) : opt)
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d.error) throw new Error(d.error); return d; });
+}
+call().then(function (init) {
+  function runner(ok, fail) {
+    return {
+      withSuccessHandler: function (f) { return runner(f, fail); },
+      withFailureHandler: function (f) { return runner(ok, f); },
+      getNames: function () { ok(init.names); },
+      submit: function (a) { call(a).then(ok, fail); }
+    };
+  }
+  window.google = { script: { run: runner() } };
+  new Function('return (' + init.code + ')')()(init.cfg);
+}).catch(function () {
+  document.getElementById('app').textContent = 'เปิดไม่ได้ ลองรีเฟรชหน้าอีกครั้ง';
+});
+</script>
+</body>
+</html>
